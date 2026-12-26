@@ -67,6 +67,41 @@ const Home = () => {
     }
   ]
 
+  const clientLogos = [
+    {
+      name: 'CMS Business Finance',
+      logo: '/assets/financial-consultant-in-chennai.png',
+    },
+    {
+      name: 'KTronics',
+      logo: '/assets/best-automatic-water-level-controller-in-chennai.png',
+    },
+    {
+      name: 'River Properties',
+      logo: '/assets/best-real-estate-company-in-chennai-river-properties.png',
+    },
+    {
+      name: 'Sri Sharada Peetham, Sringeri',
+      logo: '/assets/sringeri-logo.png',
+    },
+    {
+      name: 'KVB Events & Catering',
+      logo: '/assets/good-caterers-in-chennai.png',
+    },
+    {
+      name: 'Purple Optics',
+      logo: '/assets/purple-optics.png',
+    },
+    {
+      name: 'River Salon & Day Spa',
+      logo: '/assets/river-salon-and-day-spa.png',
+    },
+    {
+      name: 'SGM Finance Associate',
+      logo: '/assets/sgm-finance-associate.png',
+    },
+  ]
+
   const faqs = [
     {
       question: 'What makes FuelDigi different from other SaaS providers?',
@@ -99,7 +134,7 @@ const Home = () => {
       "@id": "https://www.fueldigi.in/#organization",
       "name": "FuelDigi",
       "url": "https://www.fueldigi.in/",
-      "logo": "https://www.fueldigi.in/assets/best-digital-marketing-company-services-chennai-online-fdm.webp",
+      "logo": "https://www.fueldigi.in/assets/christmas-logo.webp",
       "description": "FuelDigi is a SaaS product company offering custom software solutions including CRM, HRMS, and cloud-based business applications.",
       "address": {
         "@type": "PostalAddress",
@@ -398,6 +433,81 @@ const Home = () => {
               <img src="/assets/indus-tyre.png" alt="front tyre" className="absolute animate-tyre" style={{ width: '44px', height: '44px', bottom: '-4px', left: '28px' }} />
               <img src="/assets/indus-tyre.png" alt="back tyre" className="absolute animate-tyre" style={{ width: '44px', height: '44px', bottom: '-4px', right: '28px' }} />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Clients Section (Diamond Floating Cards Layout) */}
+      <section className="py-10 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-12 md:mb-16" data-aos="fade-up">
+            <p className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
+              Our Clients
+            </p>
+            <p className="text-sm md:text-base text-gray-500 mt-3">
+              Delivering scalable software solutions trusted by growing brands across industries
+            </p>
+          </div>
+
+          {/* Mobile Responsive 2-Column Grid */}
+          <div className="grid grid-cols-2 gap-4 md:hidden max-w-md mx-auto">
+            {clientLogos.map((client, idx) => (
+              <div
+                key={client.name}
+                data-aos="fade-up"
+                data-aos-delay={idx * 60}
+                className="group bg-white rounded-xl h-24 p-4 flex items-center justify-center shadow-[0_12px_35px_rgba(15,23,42,0.06)] border border-gray-100/80 hover:-translate-y-1 transition-all duration-300"
+              >
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop 5-Column Staggered Diamond Showcase (1 - 2 - 3 - 2 - 1) */}
+          <div className="hidden md:flex items-center justify-center gap-5 lg:gap-7 xl:gap-8 max-w-6xl mx-auto">
+            {[
+              { delay: 50, items: [clientLogos[0]] },
+              { delay: 120, items: [clientLogos[1], clientLogos[2]] },
+              { delay: 180, items: [clientLogos[3], null, clientLogos[4]] },
+              { delay: 120, items: [clientLogos[5], clientLogos[6]] },
+              { delay: 50, items: [clientLogos[7]] },
+            ].map((col, colIdx) => (
+              <div
+                key={colIdx}
+                className="flex flex-col items-center justify-center gap-5 lg:gap-7 xl:gap-8"
+                data-aos="fade-up"
+                data-aos-delay={col.delay}
+              >
+                {col.items.map((client) =>
+                  client ? (
+                    <div
+                      key={client.name}
+                      className="group bg-white rounded-xl w-40 h-24 lg:w-48 lg:h-28 xl:w-52 xl:h-28 p-4 lg:p-5 flex items-center justify-center shadow-[0_14px_40px_rgba(15,23,42,0.07)] border border-gray-100/80 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(135,13,35,0.12)] transition-all duration-300"
+                    >
+                      <img
+                        src={client.logo}
+                        alt={client.name}
+                        className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      key="clients-summary-card"
+                      className="group bg-white rounded-xl w-40 h-24 lg:w-48 lg:h-28 xl:w-52 xl:h-28 p-4 flex flex-col items-center justify-center shadow-[0_14px_40px_rgba(15,23,42,0.07)] border border-[#870d23]/10 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(135,13,35,0.14)] transition-all duration-300 text-center"
+                    >
+                      <span className="text-2xl lg:text-3xl font-black text-[#870d23] leading-none">20+</span>
+                      <span className="text-[11px] lg:text-xs font-bold text-gray-500 uppercase tracking-wider mt-1">
+                        Trusted Clients
+                      </span>
+                    </div>
+                  )
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>

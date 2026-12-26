@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import ChristmasTreeButton, { triggerChristmasCelebration } from '@/components/ChristmasTreeButton'
 import {
   ChevronDown,
   Mail,
@@ -20,8 +21,11 @@ const slides = [
     appName: 'Sringeri',
     logo: '/assets/sringeri-logo.png',
     image: '/assets/sringeri-app.png',
+    showBadge: false,
     badgeText: 'Open Sringeri App',
-    appLink: 'https://play.google.com/store/apps',
+    appLink: 'https://play.google.com/store/apps/details?id=com.srisharadapeethamsringeri.app&pcampaignid=web_share',
+    androidLink: 'https://play.google.com/store/apps/details?id=com.srisharadapeethamsringeri.app&pcampaignid=web_share',
+    iosLink: 'https://apps.apple.com/us/app/sri-sharada-peetham-sringeri/id6760931711',
     description:
       'Official mobile app for Sri Sharada Peetham, Sringeri featuring daily Panchangam, Sandhya Kala & Peetham events.',
   },
@@ -31,8 +35,11 @@ const slides = [
     appName: 'Riverdayspa',
     logo: '/assets/riverdayspa-logo.png',
     image: '/assets/river-booking-app.png',
+    showBadge: true,
     badgeText: 'View Spa Booking App',
     appLink: '/products/spa-booking-software-in-chennai',
+    androidLink: 'https://play.google.com/store/apps/details?id=com.riverdayspa.booking&pcampaignid=web_share',
+    iosLink: 'https://apps.apple.com/in/app/river-salon-spa-booking/id6761760106',
     description:
       'Seamless spa & salon appointment booking app with service discovery, curated packages, and instant offers.',
   },
@@ -42,8 +49,11 @@ const slides = [
     appName: 'Fueldigi HRMS',
     logo: '/assets/hrms-logo.png',
     image: '/assets/hrms-app.png',
-    badgeText: 'Get on Google Play',
-    appLink: 'https://play.google.com/store/apps/details?id=com.fdm2025.attendancehrsystem',
+    showBadge: true,
+    badgeText: 'Explore HRMS App',
+    appLink: '/products/hrms-development-services-in-chennai',
+    androidLink: 'https://play.google.com/store/apps/details?id=com.fdm2025.attendancehrsystem&pcampaignid=web_share',
+    iosLink: 'https://apps.apple.com/in/app/fueldigi-hrms-payroll/id6765691587',
     description:
       'All-in-one HR & payroll mobile platform for attendance tracking, leave approvals, and instant payslips.',
   },
@@ -53,8 +63,11 @@ const slides = [
     appName: 'Fueldigi CRM',
     logo: '/assets/crm-logo.png',
     image: '/assets/crm-app.png',
+    showBadge: true,
     badgeText: 'Explore CRM App',
     appLink: '/products/crm-development-company-in-chennai',
+    androidLink: 'https://play.google.com/store/apps/details?id=com.fueldigi.crmapp&pcampaignid=web_share',
+    iosLink: 'https://apps.apple.com/in/app/fueldigi-crm-sales-leads/id6761998951',
     description:
       'Streamline leads, customer relationships, and sales pipelines on the go with our advanced cloud CRM app.',
   },
@@ -64,8 +77,11 @@ const slides = [
     appName: 'Fueldigi POS',
     logo: '/assets/pos-logo.png',
     image: '/assets/pos-app.png',
+    showBadge: false,
     badgeText: 'Explore POS System',
-    appLink: '/contact',
+    appLink: 'https://play.google.com/store/apps/details?id=com.riverspa.crm&pcampaignid=web_share',
+    androidLink: 'https://play.google.com/store/apps/details?id=com.riverspa.crm&pcampaignid=web_share',
+    iosLink: 'https://apps.apple.com/in/app/fueldigi-pos-billing-crm-hub/id6818122957',
     description:
       'Smart billing, inventory, and staff portal solution engineered for fast retail and hospitality operations.',
   },
@@ -75,8 +91,11 @@ const slides = [
     appName: 'Fueldigi Invoice',
     logo: '/assets/invoice-logo.png',
     image: '/assets/invoice-app.png',
+    showBadge: false,
     badgeText: 'Explore Invoice App',
-    appLink: '/contact',
+    appLink: 'https://play.google.com/store/apps/details?id=com.fdm.invoice&pcampaignid=web_share',
+    androidLink: 'https://play.google.com/store/apps/details?id=com.fdm.invoice&pcampaignid=web_share',
+    iosLink: 'https://apps.apple.com/in/app/fueldigi-invoice/id6763731171',
     description:
       'Automated GST invoicing, payment tracking, and financial summary reports built for growing businesses.',
   },
@@ -132,7 +151,76 @@ const HeroSlider = () => {
   return (
     <div className="relative bg-gradient-to-b from-gray-50 via-white to-gray-50">
       {/* Fixed Navbar - Desktop Only - Shown Initially, Hidden on Scroll */}
-      <div
+            <div className={`hidden md:block fixed top-10 left-0 right-0 z-50 bg-white shadow-lg transition-all duration-300 ${
+        showHeroNavbar ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      }`} data-hero-navbar>
+        <div className="flex justify-center">
+          <div className="w-11/12 max-w-7xl flex items-center justify-between h-20 px-8">
+            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+              <Link href="/" onClick={triggerChristmasCelebration}>
+                <img src="/assets/christmas-logo.webp" alt="FDM Logo" width={120} height={48} className="h-12 w-auto" />
+              </Link>
+              <ChristmasTreeButton size="md" />
+            </div>
+            
+            <div className="flex items-center gap-12">
+              <Link href="/" className="text-gray-700 hover:text-[#870d23] font-semibold transition-colors">
+                Home
+              </Link>
+              <Link href="/software-application-development-services-in-chennai" className="text-gray-700 hover:text-[#870d23] font-semibold transition-colors">
+                About
+              </Link>
+              <div 
+                className="relative group"
+                onMouseEnter={() => setShowDropdown(true)}
+                onMouseLeave={() => setShowDropdown(false)}
+              >
+                <button className="text-gray-700 hover:text-[#870d23] font-semibold transition-colors flex items-center gap-1 py-2">
+                  Our Product
+                  <ChevronDown className="w-4 h-4" />
+                </button>
+                {showDropdown && (
+                  <div className="absolute top-full left-0 mt-0 w-48 bg-white rounded-xl shadow-xl py-2 z-50">
+                    {productLinks.map((product) => (
+                      <Link
+                        key={product.href}
+                        href={product.href}
+                        className="block px-6 py-3 text-gray-700 hover:bg-[#870d23] hover:text-white transition-colors"
+                      >
+                        {product.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {/* <Link href="/clients" className="text-gray-700 hover:text-[#870d23] font-semibold transition-colors">
+                Our Client
+              </Link> */}
+              <Link href="/team" className="text-gray-700 hover:text-[#870d23] font-semibold transition-colors">
+                Team
+              </Link>
+              <Link href="/blog" className="text-gray-700 hover:text-[#870d23] font-semibold transition-colors">
+                Blog
+              </Link>
+              <Link href="/contact" className="text-gray-700 hover:text-[#870d23] font-semibold transition-colors">
+                Contact
+              </Link>
+            </div>
+            
+            <div className="bg-[#870d23] text-white font-bold px-4 py-2 rounded-xl hover:bg-[#6b0a1c] transition-all duration-300 flex flex-col items-start gap-1 text-xs">
+                <a href="tel:+918015874749" className="flex items-center gap-2 hover:text-gray-200">
+                  <Phone className="w-4 h-4" />
+                  <span>+91 80158 74749</span>
+                </a>
+                <a href="mailto:info@fueldigi.in" className="flex items-center gap-2 hover:text-gray-200">
+                  <Mail className="w-4 h-4" />
+                  <span>info@fueldigi.in</span>
+                </a>
+              </div>
+          </div>
+          </div>
+      </div>
+      {/* <div
         className={`hidden md:block fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-lg transition-all duration-300 ${
           showHeroNavbar ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
@@ -206,7 +294,7 @@ const HeroSlider = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Hero Section Container with 100vh height on desktop & responsive padding */}
       <div
@@ -340,23 +428,62 @@ const HeroSlider = () => {
                     />
                   </div>
 
-                  {/* Foreground Content: App Name, Black Badge & Description */}
+                  {/* Foreground Content: App Name, Optional Badge, Android & iOS Buttons & Description */}
                   <div className="relative z-10 flex flex-col items-center md:items-start">
                     {/* App Name */}
                     <p className="text-lg sm:text-xl lg:text-2xl xl:text-[26px] font-extrabold text-white tracking-wide drop-shadow-md">
                       {activeSlide.appName}
                     </p>
 
-                    {/* Clickable Badge in Black Colour with App Link */}
-                    <div className="mt-3">
+                    {/* Clickable Badge in Black Colour (Shown on Slides 2, 3, and 4 only) */}
+                    {activeSlide.showBadge && (
+                      <div className="mt-3">
+                        <a
+                          href={activeSlide.appLink}
+                          target={activeSlide.appLink.startsWith('http') ? '_blank' : '_self'}
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black hover:bg-neutral-900 text-white hover:text-yellow-400 text-xs sm:text-sm font-bold transition-all duration-300 shadow-2xl border border-neutral-700/80 hover:border-neutral-500 hover:scale-105 active:scale-95 group"
+                        >
+                          <span>{activeSlide.badgeText}</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-white group-hover:text-yellow-400 group-hover:translate-x-0.5 transition-all" />
+                        </a>
+                      </div>
+                    )}
+
+                    {/* Android & iOS Animated Download Buttons */}
+                    <div className="mt-3.5 flex items-center justify-center md:justify-start gap-3">
+                      {/* Android Button */}
                       <a
-                        href={activeSlide.appLink}
-                        target={activeSlide.appLink.startsWith('http') ? '_blank' : '_self'}
+                        href={activeSlide.androidLink}
+                        target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black hover:bg-neutral-900 text-white hover:text-yellow-400 text-xs sm:text-sm font-bold transition-all duration-300 shadow-2xl border border-neutral-700/80 hover:border-neutral-500 hover:scale-105 active:scale-95 group"
+                        aria-label={`Get ${activeSlide.appName} for Android`}
+                        className="group relative overflow-hidden inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-2xl bg-gradient-to-br from-neutral-900 via-black to-neutral-950 text-white border border-[#a4c639]/40 hover:border-[#a4c639] shadow-[0_8px_20px_rgba(0,0,0,0.45)] hover:shadow-[0_0_26px_rgba(164,198,57,0.55)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.04] active:translate-y-0 active:scale-95 before:absolute before:inset-0 before:-translate-x-full group-hover:before:translate-x-full before:transition-transform before:duration-700 before:bg-gradient-to-r before:from-transparent before:via-[#a4c639]/25 before:to-transparent before:pointer-events-none"
                       >
-                        <span>{activeSlide.badgeText}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-white group-hover:text-yellow-400 group-hover:translate-x-0.5 transition-all" />
+                        <span className="relative z-10 w-8 h-8 sm:w-9 sm:h-9 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                          <img src="/assets/android.svg" alt="Android" className="w-full h-full object-contain" />
+                        </span>
+                        <span className="relative z-10 flex flex-col leading-tight">
+                          <span className="text-[9px] text-white/60 uppercase tracking-wider">Get it on</span>
+                          <span className="text-xs font-bold text-white">Android</span>
+                        </span>
+                      </a>
+
+                      {/* iOS Button */}
+                      <a
+                        href={activeSlide.iosLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Download ${activeSlide.appName} for iOS`}
+                        className="group relative overflow-hidden inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-2xl bg-gradient-to-br from-neutral-900 via-black to-neutral-950 text-white border border-white/30 hover:border-white/80 shadow-[0_8px_20px_rgba(0,0,0,0.45)] hover:shadow-[0_0_26px_rgba(255,255,255,0.45)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.04] active:translate-y-0 active:scale-95 before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent before:pointer-events-none"
+                      >
+                        <span className="relative z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-inner transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                          <img src="/assets/ios.svg" alt="iOS" className="w-full h-full object-contain" />
+                        </span>
+                        <span className="relative z-10 flex flex-col leading-tight">
+                          <span className="text-[9px] text-white/60 uppercase tracking-wider">Get it on</span>
+                          <span className="text-xs font-bold text-white">iOS</span>
+                        </span>
                       </a>
                     </div>
 

@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import AOSInit from '@/components/AOSInit'
 import { Toaster } from 'react-hot-toast'
 // import DiwaliOfferModal from '@/components/DiwaliOfferModal'
+import DiwaliOfferModal from '@/components/DiwaliOfferModal'
+import ChristmasCelebration from '@/components/ChristmasCelebration'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.fueldigi.in'),
@@ -50,6 +52,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Google Tag Manager */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQ5HS7TB"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+        {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-6M9G5SZZ2C"></script>
         <script
           dangerouslySetInnerHTML={{
@@ -63,6 +77,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        {/* GTM noscript fallback */}
+        <noscript>
+          <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQ5HS7TB" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }}></iframe>
+        </noscript>
         <AOSInit />
         <Toaster 
           position="top-right"
@@ -75,6 +93,8 @@ export default function RootLayout({
           }}
         />
         {/* <DiwaliOfferModal /> */}
+        <DiwaliOfferModal />
+        <ChristmasCelebration />
         {children}
         <script
           dangerouslySetInnerHTML={{

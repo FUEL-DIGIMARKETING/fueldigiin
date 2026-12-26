@@ -149,3 +149,243 @@ html {
     animation: scroll 32s linear infinite;
   }
 }
+
+/* ============================================
+   Interactive Christmas Celebration Animations
+   ============================================ */
+@keyframes xmasTreeBounce {
+  0%, 72%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  78% {
+    transform: translateY(-4px) scale(1.04) rotate(-2deg);
+  }
+  84% {
+    transform: translateY(0) scale(0.98) rotate(2deg);
+  }
+  90% {
+    transform: translateY(-2.5px) scale(1.02) rotate(-1deg);
+  }
+  96% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes xmasLightBlink {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 2.5px currentColor) brightness(1.25);
+  }
+  50% {
+    opacity: 0.28;
+    filter: none;
+  }
+}
+
+@keyframes xmasStarPulse {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.95));
+  }
+  50% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 1.5px rgba(250, 204, 21, 0.45));
+  }
+}
+
+@keyframes xmasSantaFlyLTR {
+  0% {
+    transform: translate3d(-420px, 0, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(24vw, -18px, 0) rotate(2deg);
+  }
+  52% {
+    transform: translate3d(54vw, 12px, 0) rotate(-2deg);
+  }
+  78% {
+    transform: translate3d(84vw, -14px, 0) rotate(2deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 420px), -22px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmasSantaFlyRTL {
+  0%, 50% {
+    transform: translate3d(calc(100vw + 420px), 0, 0) rotate(3deg);
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  66% {
+    transform: translate3d(72vw, -14px, 0) rotate(-2deg);
+  }
+  80% {
+    transform: translate3d(38vw, 12px, 0) rotate(2deg);
+  }
+  94% {
+    transform: translate3d(4vw, -10px, 0) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-420px, -18px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmasSantaWave {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes xmasGiftPop {
+  0% {
+    transform: translateY(110%) scale(0.6);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-10px) scale(1.06);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(3px) scale(0.98);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes xmasGiftFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+  66% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+@keyframes xmasSparkleTwinkle {
+  0%, 100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+@keyframes xmasEdgeGlow {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.xmas-tree-idle-bounce {
+  animation: xmasTreeBounce 4.6s ease-in-out infinite;
+}
+
+.xmas-tree-active-glow {
+  animation: xmasStarPulse 1.8s ease-in-out infinite;
+}
+
+.xmas-light-1 {
+  animation: xmasLightBlink 1.1s ease-in-out infinite;
+}
+
+.xmas-light-2 {
+  animation: xmasLightBlink 1.35s ease-in-out 0.35s infinite;
+}
+
+.xmas-light-3 {
+  animation: xmasLightBlink 1.2s ease-in-out 0.7s infinite;
+}
+
+.xmas-light-4 {
+  animation: xmasLightBlink 1.45s ease-in-out 0.5s infinite;
+}
+
+.xmas-star-pulse {
+  animation: xmasStarPulse 1.9s ease-in-out infinite;
+}
+
+.xmas-santa-fly-ltr {
+  animation: xmasSantaFlyLTR 9.8s linear forwards;
+  will-change: transform, opacity;
+}
+
+.xmas-santa-fly-rtl {
+  animation: xmasSantaFlyRTL 26s linear infinite;
+  will-change: transform, opacity;
+}
+
+.xmas-santa-wave {
+  animation: xmasSantaWave 0.75s ease-in-out infinite;
+}
+
+.xmas-gift-pop {
+  animation: xmasGiftPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.xmas-gift-float-a {
+  animation: xmasGiftFloat 3.6s ease-in-out 0.9s infinite;
+}
+
+.xmas-gift-float-b {
+  animation: xmasGiftFloat 4.2s ease-in-out 1.1s infinite reverse;
+}
+
+.xmas-gift-float-c {
+  animation: xmasGiftFloat 3.9s ease-in-out 1.3s infinite;
+}
+
+.xmas-sparkle-twinkle {
+  animation: xmasSparkleTwinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-edge-glow {
+  animation: xmasEdgeGlow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-tree-idle-bounce,
+  .xmas-tree-active-glow,
+  .xmas-light-1,
+  .xmas-light-2,
+  .xmas-light-3,
+  .xmas-light-4,
+  .xmas-star-pulse,
+  .xmas-santa-fly-ltr,
+  .xmas-santa-fly-rtl,
+  .xmas-santa-wave,
+  .xmas-gift-pop,
+  .xmas-gift-float-a,
+  .xmas-gift-float-b,
+  .xmas-gift-float-c,
+  .xmas-sparkle-twinkle,
+  .xmas-edge-glow {
+    animation: none !important;
+  }
+}
