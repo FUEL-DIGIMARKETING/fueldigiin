@@ -134,7 +134,7 @@ const Home = () => {
       "@id": "https://www.fueldigi.in/#organization",
       "name": "FuelDigi",
       "url": "https://www.fueldigi.in/",
-      "logo": "https://www.fueldigi.in/assets/christmas-logo.webp",
+      "logo": "https://www.fueldigi.in/assets/2027-header-logo.webp",
       "description": "FuelDigi is a SaaS product company offering custom software solutions including CRM, HRMS, and cloud-based business applications.",
       "address": {
         "@type": "PostalAddress",

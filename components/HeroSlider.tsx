@@ -158,7 +158,7 @@ const HeroSlider = () => {
           <div className="w-11/12 max-w-7xl flex items-center justify-between h-20 px-8">
             <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
               <Link href="/" onClick={triggerChristmasCelebration}>
-                <img src="/assets/christmas-logo.webp" alt="FDM Logo" width={120} height={48} className="h-12 w-auto" />
+                <img src="/assets/2027-header-logo.webp" alt="FDM Logo" width={120} height={48} className="h-12 w-auto" />
               </Link>
               <ChristmasTreeButton size="md" />
             </div>

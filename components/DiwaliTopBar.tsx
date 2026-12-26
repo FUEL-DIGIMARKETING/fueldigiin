@@ -23,7 +23,7 @@ export default function DiwaliTopBar() {
           
           <span className="hidden sm:inline-flex items-center gap-1 bg-[#c41e3a] text-white font-black text-[10px] uppercase px-2 py-0.5 rounded-full shadow-sm">
             <Sparkles className="w-2.5 h-2.5" />
-            Christmas Special
+            Festival Special
           </span>
 
           <span className="font-semibold text-white truncate">

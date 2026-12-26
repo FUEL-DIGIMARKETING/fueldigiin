@@ -56,7 +56,7 @@ export default function DiwaliOfferModal() {
 
         {/* Christmas Banner Image */}
         <img
-          src="/assets/christmas-all-products.webp"
+          src="/assets/festival-all-products.webp"
           alt="Christmas Offer"
           className="w-full h-auto block"
         />

@@ -369,6 +369,29 @@ html {
   animation: xmasEdgeGlow 3.2s ease-in-out infinite;
 }
 
+@keyframes nyBannerPop {
+  0% {
+    transform: translateY(-18px) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    transform: translateY(0) scale(1.03);
+    opacity: 1;
+  }
+  20%, 88% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-12px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.ny-banner-pop {
+  animation: nyBannerPop 9.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xmas-tree-idle-bounce,
   .xmas-tree-active-glow,
@@ -385,7 +408,8 @@ html {
   .xmas-gift-float-b,
   .xmas-gift-float-c,
   .xmas-sparkle-twinkle,
-  .xmas-edge-glow {
+  .xmas-edge-glow,
+  .ny-banner-pop {
     animation: none !important;
   }
 }

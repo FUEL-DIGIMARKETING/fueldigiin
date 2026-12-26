@@ -11,7 +11,7 @@ const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="flex items-center">
-              <a href="/"><img src="/assets/christmas-logo-footer.webp" alt="FuelDigi Logo" width={120} height={120} className="rounded-full" /></a>
+              <a href="/"><img src="/assets/2027-footer-logo.webp" alt="FuelDigi Logo" width={120} height={120} className="rounded-full" /></a>
             </div>
             <p className="text-white mt-4">
               Smart SaaS Solutions for Smarter Businesses. Building customized software that grows with you.
