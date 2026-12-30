@@ -21,11 +21,11 @@ const team = [
   {
     name: 'Sudhakar M',
     designation: 'Software Engineer',
-    image: '/assets/Sudha_1.png',
+    image: '/assets/Sudhakar.png',
     linkedin: 'https://www.linkedin.com/in/sudhakar-m23/',
   },
   {
-    name: 'Silambarasan M',
+    name: 'Balachandiran D',
     designation: 'Senior Graphic Designer',
     image: '/assets/Sibu_1.png',
     linkedin: 'https://www.linkedin.com/in/sibu-m-b48006262/',
@@ -37,10 +37,10 @@ const team = [
     linkedin: 'https://www.linkedin.com/in/mahesh-babu21/',
   },
   {
-    name: 'Aravindh M.P',
+    name: 'Sudha B',
     designation: 'Social Media Executive',
-    image: '/assets/aravindh.png',
-    linkedin: 'https://www.linkedin.com/in/aravindh12',
+    image: '/assets/sudha.png',
+    linkedin: 'https://www.linkedin.com/in/sudha2811/',
   },
 ]
 

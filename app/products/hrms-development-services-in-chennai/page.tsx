@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
+import HrmsFeatureSections from '@/components/HrmsFeatureSections'
 import { Shield, Cloud, Smartphone, MapPin, Clock, CheckCircle, MapPin as MapPinIcon, Calendar, DollarSign, FileText, Users, Settings, FileBarChart, IndianRupee, User, UserCheck, Crown, Database, Lock, RefreshCw, TrendingUp, Zap, BarChart, Building2, Gauge, Monitor, Rocket, Check, ArrowRight, ChevronDown, CalendarOff, Wallet, Bell, Star, Sparkles, Phone } from 'lucide-react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 
@@ -82,7 +83,6 @@ export default function HRMSPage() {
     return v.replace(/\D/g, '').length === selectedCountry.digits ? '' : `Phone must be ${selectedCountry.digits} digits`
   }
 
-  const [activeTab, setActiveTab] = useState('attendance')
   const [currentSlide, setCurrentSlide] = useState(0)
   
   const sliderImages = [
@@ -129,25 +129,100 @@ export default function HRMSPage() {
     }
   }
 
-  const features = [
-      { id: 'attendance', name: 'Attendance Management', icon: <MapPinIcon className="w-6 h-6" />, points: ['GPS-based check-in and check-out', 'Geofencing support', 'Multiple check-ins for field employees', 'Late and early arrival tracking', 'Work from home support', 'Detailed attendance reports'], image: "/assets/hrms-attendance-management.webp" },
-      { id: 'leave', name: 'Leave Management', icon: <Calendar className="w-6 h-6" />, points: ['Apply leave from web or mobile', 'Multiple leave types (Casual, Sick, Earned, etc.)', 'Approval workflow', 'Leave balance tracking', 'Leave history', 'Holiday integration'], image: "/assets/hrms-leave-management.webp" },
-      { id: 'salary', name: 'Salary Policy & Payroll', icon: <IndianRupee className="w-6 h-6" />, points: ['Create multiple salary policies', 'PF, ESI, Professional Tax support', 'Loss of Pay (LOP) calculation', 'Overtime configuration', 'Percentage or fixed salary components', 'Real-time salary breakdown'], image: "/assets/hrms-policy.webp" },
-      { id: 'payslip', name: 'Salary & Payslip', icon: <FileText className="w-6 h-6" />, points: ['Automatic payslip generation', 'Detailed earnings and deductions', 'Secure PDF download', 'Email payslip sharing', 'Monthly salary reports'], image: "/assets/hrms-payslip-management.webp" },
-      { id: 'employee', name: 'Employee Management', icon: <Users className="w-6 h-6" />, points: ['Complete employee database', 'Personal and professional details', 'Document storage', 'Active/inactive status', 'Bank details management', 'Search and filter employees'], image: "/assets/hrms-employee-management.webp" },
-      { id: 'settings', name: 'Company Settings', icon: <Settings className="w-6 h-6" />, points: ['Role-based access control', 'SMTP email integration', 'Salary policy assignment', 'Office timing configuration', 'Holiday updater', 'Organization profile settings'], image: "/assets/hrms-software-development-commpany-in-chennai.webp" },
-      { id: 'reports', name: 'Reports & Analytics', icon: <FileBarChart className="w-6 h-6" />, points: ['Attendance reports', 'Leave report', 'Payroll reports', 'Employee overview', 'Export to Excel and PDF', 'Dashboard analytics'], image: "/assets/hrms-report-analytics.webp" },
-      { id: 'holiday', name: 'Holiday & Office Settings', icon: <Clock className="w-6 h-6" />, points: ['Company holiday calendar','Working days configuration','Office timing setup','Shift management','Weekend configuration'], image: "/assets/hrms-holiday-management.webp" }
-  ]
-
-  const activeFeature = features.find(f => f.id === activeTab) || features[0]
   const [openIndex, setOpenIndex] = useState(0)
   const roles = [
-    { name: "Employee", capabilities: ["Mark attendance", "Apply leave", "View salary and payslip", "Download payslips", "Track leave balance"], image: "/assets/hrms-employee-access-management-software.webp" },
-    { name: "HR", capabilities: ["Manage employees", "Approve leaves", "Generate reports", "Configure salary policies", "Manage attendance", "Handle payroll"], image: "/assets/hr-management-software.webp" },
-    { name: "Admin", capabilities: ["Company settings", "Office timing", "Holiday management", "User management", "System configuration", "Data backup"], image: "/assets/admin-control-management.webp" },
-    { name: "Super Admin", capabilities: ["Tenant management", "Company creation", "Subscription control", "System administration", "Multi-company oversight", "Advanced analytics"], image: "/assets/hrms-super-admin.webp" },
-    { name: "Support", capabilities: ["Verify employees", "Handle support tickets", "Resolve technical issues", "User assistance", "Issue tracking", "Performance monitoring"], image: "/assets/hrms-support-management.webp" }
+    {
+      name: 'Employee',
+      capabilities: [
+        'Mark attendance',
+        'Biometric attendance',
+        'GPS check-in/out',
+        'Raise Attendance regulation',
+        'Apply leave',
+        'Track leave balance',
+        'Request work from home',
+        'View salary and history',
+        'Download payslips',
+        'Upload documents',
+        'Raise complaints',
+        'View projects and tasks',
+        'Submit assigned tasks',
+        'View meetings',
+        'Access learning (LMS)',
+      ],
+      image: '/assets/hrms-employee-access-management-software.webp',
+    },
+    {
+      name: 'Manager',
+      capabilities: [
+        'Customize employee fields',
+        'Holiday management',
+        'Week-off configuration',
+        'Geofence setup',
+        'Biometric integration',
+        'Enable work from home',
+        'Branch monitoring',
+        'Role assignment',
+        'Handle complaints',
+      ],
+      image: '/assets/admin-control-management.webp',
+    },
+    {
+      name: 'HR',
+      capabilities: [
+        'Manage employees',
+        'Employee documents',
+        'Onboarding and offboarding',
+        'Approve leaves',
+        'Approve attendance regulation',
+        'Approve working from home',
+        'Generate reports',
+        'Configure salary policies',
+        'Generate payroll',
+        'Manage recruitment',
+        'Manage LMS',
+        'Manage teams',
+        'Manage projects and tasks',
+        'Schedule meetings',
+        'Office expenses',
+      ],
+      image: '/assets/hr-management-software.webp',
+    },
+    {
+      name: 'Reporting Manager',
+      capabilities: [
+        'Approve leaves',
+        'Approve attendance regulation',
+        'Approve working from home',
+        'Manage projects and tasks',
+      ],
+      image: '/assets/hrms-employee-management.webp',
+    },
+    {
+      name: 'Team Lead',
+      capabilities: [
+        'Monitor Team members',
+        "Review the team's work",
+        'Manage projects and tasks',
+        "Team members' leave approvals",
+        'Create events & deadlines',
+        "Assign and review today's tasks",
+      ],
+      image: '/assets/hrms-support-management.webp',
+    },
+    {
+      name: 'Super Admin',
+      capabilities: [
+        'Configure company settings',
+        'Team management',
+        'Office timing',
+        'Org chart',
+        'Project management',
+        'Branch creation',
+        'Subscription control',
+      ],
+      image: '/assets/hrms-super-admin.webp',
+    },
   ]
 
   const commonFeatures = [
@@ -205,13 +280,13 @@ export default function HRMSPage() {
   const activePlans: any[] = billingCycle === 'monthly' ? plans : yearlyPlans
 
   const faqs = [
-    { question: 'Is there a free trial available?', answer: 'Yes, we offer a free trial for new companies to experience the platform before choosing a plan. No credit card is required to start the trial.' },
-    { question: 'Do you provide a product demo before purchase?', answer: 'Yes, you can book a free demo with our team to understand the features and see how the system works for your business needs.' },
-    { question: 'How are payments processed?', answer: 'All payments are processed through a secure online payment gateway. Once the payment is completed, your subscription will be activated as per the selected plan.' },
-    { question: 'What is your refund policy?', answer: 'Refunds are processed according to our Refund Policy. Eligible refunds may be issued in case of duplicate payments, technical errors, or service activation issues, subject to verification and approval.' },
-    { question: 'Do you offer custom pricing for specific business needs?', answer: 'Yes, we provide custom pricing plans based on your organization size, feature requirements, and customization needs. Please contact our sales team for a tailored quote.' },
-    { question: 'Is my company data safe and secure?', answer: 'Yes, your data is stored on secure cloud servers with role-based access control and strict security measures to protect confidentiality and integrity.' },
-    { question: 'Can I change or upgrade my plan later?', answer: 'Yes, you can upgrade, downgrade, or change your subscription plan at any time based on your company requirements.' }
+    { question: 'Does the HRMS allow GPS attendance and a biometric machine?', answer: 'Yes. Employees can punch in and out using GPS, and the admins can create geofences for the organization as a whole or for each branch individually. Employees can punch in and out via fingerprint, face detection, a door locking system, and a card QR scanner.' },
+    { question: 'Does the HRMS support PF, ESI, and Professional Tax?', answer: 'Yes. It includes PF, ESI, professional tax, and LOP calculations with salary structures, OT policies, and automatic payslip generation based on your company policy.' },
+    { question: 'Can the employees access the HRMS through their mobile phones?', answer: 'Yes. Fueldigi HRMS supports both Android and iOS, allowing employees to mark attendance, request leave, view salaries and payslips, and get instant notifications.' },
+    { question: 'Can the HRMS be customized to fit my company’s requirements?', answer: 'Yes. We can customize policies, configurations, salary structures, and reports as per your company requirements.' },
+    { question: 'Do you have a free trial?', answer: 'Yes, new businesses can try out the software before selecting a plan using the 14-day free trial period. A credit card is not needed.' },
+    { question: 'Can you change the plan up or down?', answer: 'Yes, you can upgrade and downgrade your plans as per your business needs.' },
+    { question: 'What is your refund policy?', answer: 'Our refund policy applies to refund requests. Duplicate payments, technical errors, and service activation fall under eligible cases.' }
   ]
 
   return (
@@ -471,11 +546,11 @@ export default function HRMSPage() {
                   <div className="absolute bottom-0 left-0 w-16 h-16 bg-white/10 rounded-full blur-xl"></div>
                   <div className="relative z-10 space-y-4">
                     {[
-                      { icon: <Shield className="w-4 h-4" />, label: 'Role-Based Secure Access' },
-                      { icon: <Cloud className="w-4 h-4" />, label: 'Cloud-Based SaaS Platform' },
-                      { icon: <Smartphone className="w-4 h-4" />, label: 'Mobile + Web Access' },
-                      { icon: <IndianRupee className="w-4 h-4" />, label: 'Built for Indian Payroll System' },
-                      { icon: <Clock className="w-4 h-4" />, label: '24-hour Setup' },
+                      { icon: <Shield className="w-4 h-4" />, label: 'Role-Based Smart Security' },
+                      { icon: <Cloud className="w-4 h-4" />, label: 'Cloud-Native SaaS Platform' },
+                      { icon: <Smartphone className="w-4 h-4" />, label: 'Mobile + Web Ready' },
+                      { icon: <IndianRupee className="w-4 h-4" />, label: 'Inbuilt Payroll Configuration' },
+                      { icon: <Clock className="w-4 h-4" />, label: 'Quick Setup' },
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-3 group hover:scale-105 transition-all duration-300">
                         <div className="bg-gradient-to-br from-[#870d23] to-[#a01129] text-white p-2.5 rounded-xl shadow-lg group-hover:rotate-6 transition-all duration-300 flex-shrink-0">
@@ -640,148 +715,137 @@ export default function HRMSPage() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#870d23]/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#870d23]/3 rounded-full blur-2xl" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-16">
-            <p className="text-3xl lg:text-4xl font-bold text-[#870d23] mb-4">Powerful Features</p>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Everything you need to manage your workforce efficiently</p>
-          </div>
-          
-          {/* Tab Navigation */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {features.map((feature) => (
-              <button
-                key={feature.id}
-                onClick={() => setActiveTab(feature.id)}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                  activeTab === feature.id
-                    ? 'shadow-[inset_4px_4px_8px_#d1d5db,inset_-4px_-4px_8px_#ffffff] bg-gradient-to-r from-[#870d23] to-[#a01129] text-white'
-                    : 'shadow-[4px_4px_8px_#d1d5db,-4px_-4px_8px_#ffffff] bg-gray-50 text-gray-700 hover:shadow-[6px_6px_12px_#d1d5db,-6px_-6px_12px_#ffffff]'
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <div className={`p-2 rounded-lg ${
-                    activeTab === feature.id ? 'text-white' : 'text-[#870d23]'
-                  }`}>
-                    {feature.icon}
-                  </div>
-                  <span className="hidden sm:inline">{feature.name}</span>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          {/* Content Display */}
-          <div className="p-8 bg-white/20 backdrop-blur-xl border border-white/30 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] min-h-[400px] max-w-5xl mx-auto" style={{ borderRadius: '15%' }}>
-            <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div className="pr-6 flex justify-center">
-                <div className="max-w-md">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="bg-gradient-to-br from-[#870d23] to-[#a01129] text-white p-3 rounded-2xl shadow-xl transform hover:rotate-6 transition-all duration-300">
-                      {activeFeature.icon}
-                    </div>
-                    <p className="text-2xl font-bold text-gray-900">{activeFeature.name}</p>
-                  </div>
-                  <ul className="space-y-4">
-                    {activeFeature.points.map((point, index) => (
-                      <li key={index} className="flex items-start gap-2 group animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                        <div className="flex items-center justify-center flex-shrink-0 mt-1 group-hover:scale-110 transition-all duration-300">
-                          <ArrowRight className="w-4 h-4 text-[#870d23] group-hover:text-[#a01129]" />
-                        </div>
-                        <span className="text-gray-800 leading-relaxed group-hover:text-[#870d23] transition-colors duration-300 text-lg">{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Image Right Side */}
-              <div className="relative flex items-center justify-center">
-                <div className="relative group">
-                  <div className="absolute -inset-4 bg-gradient-to-r from-[#870d23]/20 to-[#a01129]/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500 animate-pulse"></div>
-                  <div className="relative rounded-2xl overflow-hidden shadow-2xl transform group-hover:scale-105 transition-all duration-700">
-                    <img 
-                      src={activeFeature.image} 
-                      alt={activeFeature.name} 
-                      className="w-full h-96 aspect-[9/16] object-cover" 
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  </div>
-                  <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-gradient-to-br from-[#870d23] to-[#a01129] rounded-full opacity-20 group-hover:scale-125 transition-all duration-500"></div>
-                  <div className="absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-br from-[#870d23] to-[#a01129] rounded-full opacity-10 group-hover:scale-150 transition-all duration-700"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* About Section */}
-      <section className="py-6 bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#870d23]/5 rounded-full blur-3xl" />
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-16 bg-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#870d23]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="container mx-auto px-4 max-w-7xl relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#870d23] mt-3 mb-6">About Fueldigi HRMS Platform</h2>
-              <p className="text-black leading-relaxed mb-4 text-justify">Our HRMS SaaS platform is a complete employee management solution designed to help organizations automate and simplify their daily HR operations. From attendance tracking and leave management to payroll and employee records, everything is managed in one centralized system.</p>
-              <p className="text-black leading-relaxed mb-6 text-justify">The platform is built on a secure multi-tenant <a href="https://www.fueldigi.in/" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800 transition-colors duration-200">SaaS architecture</a>, allowing multiple companies to use the system with complete data isolation and high-level security.</p>
-              <p className="text-black leading-relaxed mb-6 text-justify">The product can be customized according to customer requirements, including company policies, workflows, salary structures, and reporting needs.</p>
-              <p className="font-semibold text-gray-900 mb-6 text-lg">Role-Based Login Support:</p>
-              <div className="flex flex-wrap gap-3">
+              <span className="inline-block bg-[#870d23]/10 text-[#870d23] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+                Multi-Tenant SaaS Platform
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#870d23] mb-6">
+                About Fueldigi HRMS Platform
+              </h2>
+              <p className="text-gray-700 leading-relaxed mb-4 text-justify">
+                Our HRMS solution provides a comprehensive employee management system that helps companies streamline day-to-day HR operations. Our system includes employee onboarding, attendance, leave management, payroll, training, learning sessions, and offboarding. Everything is managed in a single system, on the website and in the mobile app. Human Resources can now do their job from one single source of truth.
+              </p>
+              <p className="text-gray-700 leading-relaxed mb-4 text-justify">
+                The platform operates on a secure multi-tenant <a href="https://www.fueldigi.in/" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800 transition-colors duration-200">SaaS model</a>. Different organizations can make use of this with full data segregation and robust security. Each individual is provided with data depending on their role.
+              </p>
+              <p className="text-gray-700 leading-relaxed mb-6 text-justify">
+                Customization is possible as per client needs, including policy and workflow requirements, pay structure, and reporting. It conforms to Indian payroll procedures. Even as you grow and add new capabilities, there is no change in the process that your teams have followed earlier through this platform.
+              </p>
+              <p className="font-semibold text-gray-900 mb-3 text-base">
+                Role-Based Login Support:
+              </p>
+              <div className="flex flex-wrap gap-2.5">
                 {roles.map((role) => (
-                  <span key={role.name} className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 text-sm font-medium text-gray-900 shadow-sm border border-gray-200 cursor-default hover:bg-[#870d23] hover:text-white transition-colors duration-300">
-                    <CheckCircle className="w-4 h-4 text-[#870d23]" />{role.name}
+                  <span
+                    key={role.name}
+                    className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm border border-gray-200 cursor-default hover:bg-[#870d23] hover:text-white hover:border-[#870d23] transition-colors duration-300 group"
+                  >
+                    <CheckCircle className="w-4 h-4 text-[#870d23] group-hover:text-[#ffcf3e] transition-colors" />
+                    {role.name}
                   </span>
                 ))}
               </div>
             </div>
-            <div className="relative h-96">
-              <div className="rounded-3xl overflow-hidden shadow-2xl h-full">
-                <img src="/assets/hrms-payroll-software-in-chennai.webp" alt="Team collaboration" className="w-full h-full object-cover" />
+            <div className="relative pb-6 pl-6 sm:pb-8 sm:pl-8 max-w-[400px] mx-auto w-full">
+              <div className="relative z-10 w-full rounded-3xl overflow-hidden shadow-2xl border border-gray-100">
+                <img
+                  src="/assets/hrms-playstore.webp"
+                  alt="Fueldigi HRMS Platform"
+                  className="w-full h-auto block object-cover"
+                />
               </div>
-              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-gradient-to-br from-[#870d23] to-[#a01129] rounded-2xl opacity-20" />
-              <div className="absolute -top-4 -right-4 w-32 h-32 bg-gradient-to-br from-[#870d23] to-[#a01129] rounded-full opacity-10" />
+              {/* White circular logo badge at bottom-left corner */}
+              <div className="absolute bottom-0 left-0 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-4 border-white ring-2 ring-[#870d23]/15 shadow-[0_14px_35px_rgba(0,0,0,0.22)] flex items-center justify-center overflow-hidden p-2.5 sm:p-3 transform hover:scale-105 transition-transform duration-300">
+                <img
+                  src="/assets/custom-hrms.webp"
+                  alt="Fueldigi HRMS Logo"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="absolute -top-4 -right-4 w-32 h-32 bg-gradient-to-br from-[#870d23] to-[#a01129] rounded-full opacity-10 pointer-events-none" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Section */}
-      <section className="relative py-10 bg-white">
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white/90 to-transparent z-20" />
-        <div className="container mx-auto px-4 relative z-10">
-          <h3 className="text-3xl lg:text-4xl font-bold text-[#840c1c] text-center mb-16">Why Smart HRMS Chennai?
-</h3>
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <div className="bg-white/10 rounded-3xl p-8 shadow-2xl border border-white/20 hover:bg-white/15 transition-all duration-500 h-full">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="bg-white/20 p-3 rounded-2xl"><TrendingUp className="w-8 h-8 text-[#ffcf3e]" /></div>
-                <p className="text-2xl font-bold text-[#840c1c]">Built for Real Company Needs</p>
+      {/* 6 Structured Feature Sections */}
+      <HrmsFeatureSections />
+
+      {/* Why Growing Companies Pick Fueldigi HRMS */}
+      <section className="relative py-16 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+        <div className="container mx-auto px-4 max-w-6xl relative z-10">
+          <div className="text-center mb-12">
+            <span className="inline-block bg-[#870d23]/10 text-[#870d23] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+              Why Fueldigi HRMS
+            </span>
+            <h4 className="text-3xl lg:text-4xl font-bold text-[#870d23]">
+              Why Growing Companies Pick Fueldigi HRMS
+            </h4>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="bg-white rounded-3xl p-8 shadow-[0_12px_36px_rgba(15,23,42,0.06)] border border-gray-200 hover:border-[#870d23]/30 hover:shadow-[0_18px_42px_rgba(135,13,35,0.12)] transition-all duration-300 h-full">
+              <div className="flex items-center gap-3.5 mb-6">
+                <div className="bg-[#870d23] text-[#ffcf3e] p-3 rounded-2xl shadow-md">
+                  <TrendingUp className="w-7 h-7" />
+                </div>
+                <p className="text-xl lg:text-2xl font-bold text-[#870d23]">
+                  Made for How Your Business Runs
+                </p>
               </div>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3"><IndianRupee className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Designed for the Indian payroll structure (PF, ESI, PT, LOP)</span></li>
-                <li className="flex items-start gap-3"><Building2 className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Supports startups to mid-size companies</span></li>
-                <li className="flex items-start gap-3"><Settings className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Customizable based on organization</span></li>
-                <li className="flex items-start gap-3"><Gauge className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Reduces HR manual work by more than 70%</span></li>
-                <li className="flex items-start gap-3"><Monitor className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Simple UI for non-technical HR teams</span></li>
-                <li className="flex items-start gap-3"><Rocket className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Fast deployment with minimal setup time</span></li>
+              <ul className="space-y-3.5">
+                {[
+                  { icon: <IndianRupee className="w-5 h-5" />, text: 'Our Payroll, including PF, ESI, PT, and LOP' },
+                  { icon: <Building2 className="w-5 h-5" />, text: 'Ideal for startups, mid-sized firms, and corporate companies' },
+                  { icon: <Settings className="w-5 h-5" />, text: 'Configurable according to your policies and processes' },
+                  { icon: <Gauge className="w-5 h-5" />, text: 'Reduces manual HR activities by more than 80%' },
+                  { icon: <Monitor className="w-5 h-5" />, text: 'Intuitive screens that even non-tech-savvy HR teams find easy to use' },
+                  { icon: <Rocket className="w-5 h-5" />, text: 'Simple setup and quick launch' },
+                  { icon: <Lock className="w-5 h-5" />, text: 'Role-based access to ensure data remains secure' },
+                  { icon: <Smartphone className="w-5 h-5" />, text: 'Supports both mobile app and web' },
+                ].map((item) => (
+                  <li key={item.text} className="flex items-start gap-3">
+                    <span className="text-[#870d23] bg-[#870d23]/10 p-1.5 rounded-lg flex-shrink-0 mt-0.5">
+                      {item.icon}
+                    </span>
+                    <span className="text-black text-base leading-relaxed font-medium">{item.text}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="bg-white/10 rounded-3xl p-8 shadow-2xl border border-white/20 hover:bg-white/15 transition-all duration-500 h-full">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="bg-white/20 p-3 rounded-2xl"><BarChart className="w-8 h-8 text-[#ffcf3e]" /></div>
-                <p className="text-2xl font-bold text-[#840c1c]">Business Benefits</p>
+
+            <div className="bg-gradient-to-br from-[#870d23] to-[#5e0817] text-white rounded-3xl p-8 shadow-2xl border border-[#a01129]/40 transition-all duration-300 h-full">
+              <div className="flex items-center gap-3.5 mb-6">
+                <div className="bg-white/15 text-[#ffcf3e] p-3 rounded-2xl border border-white/20">
+                  <BarChart className="w-7 h-7" />
+                </div>
+                <p className="text-xl lg:text-2xl font-bold text-white">
+                  What Your Business Gains
+                </p>
               </div>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3"><Shield className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Reduce HR operational costs</span></li>
-                <li className="flex items-start gap-3"><Users className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Improve employee transparency</span></li>
-                <li className="flex items-start gap-3"><Zap className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Centralized employee data</span></li>
-                <li className="flex items-start gap-3"><BarChart className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Real-time workforce visibility</span></li>
-                <li className="flex items-start gap-3"><TrendingUp className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Scalable SaaS architecture</span></li>
-                <li className="flex items-start gap-3"><Shield className="w-6 h-6 text-[#ffcf3e] flex-shrink-0 mt-1" /><span className="text-black">Flexible customization options</span></li>
+              <ul className="space-y-3.5">
+                {[
+                  { icon: <Shield className="w-5 h-5" />, text: 'Reduction in the cost of operations of HR' },
+                  { icon: <Users className="w-5 h-5" />, text: 'Transparency for each employee' },
+                  { icon: <Database className="w-5 h-5" />, text: 'Single source for all employee information' },
+                  { icon: <BarChart className="w-5 h-5" />, text: 'Visibility of your employees in real time' },
+                  { icon: <TrendingUp className="w-5 h-5" />, text: 'Scalable SaaS platform that can grow with you' },
+                  { icon: <Settings className="w-5 h-5" />, text: 'Customization according to your needs' },
+                  { icon: <Zap className="w-5 h-5" />, text: 'Efficient payroll processing with reduced errors' },
+                  { icon: <Building2 className="w-5 h-5" />, text: 'Better control over branches and teams' },
+                ].map((item) => (
+                  <li key={item.text} className="flex items-start gap-3">
+                    <span className="text-[#ffcf3e] bg-white/10 p-1.5 rounded-lg flex-shrink-0 mt-0.5">
+                      {item.icon}
+                    </span>
+                    <span className="text-white/95 text-base leading-relaxed font-medium">{item.text}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -793,37 +857,80 @@ export default function HRMSPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-[#870d23]">
           <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=1600')] bg-cover bg-center opacity-5"></div>
         </div>
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+          <div className="text-center mb-10">
+            <span className="inline-block bg-white/10 text-[#ffcf3e] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 border border-white/15">
+              Role-Based Permissions
+            </span>
+            <p className="text-3xl lg:text-4xl font-bold text-white">
+              Tailored Access for Every Role
+            </p>
+          </div>
+
           <div className="mb-6">
-            <div className="flex flex-wrap justify-center border-b border-gray-700 pb-4 px-2 lg:px-10 gap-2 lg:gap-4">
+            <div className="flex flex-wrap justify-center border-b border-gray-700 pb-4 gap-2 lg:gap-3">
               {roles.map((role, idx) => (
-                <button key={idx} onClick={() => setOpenIndex(idx)} className={`text-sm lg:text-lg font-semibold transition-all duration-300 pb-2 relative text-center px-3 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl lg:flex-1 ${openIndex === idx ? 'text-white shadow-[inset_4px_4px_8px_#1a1a1a,inset_-4px_-4px_8px_#3a3a3a] bg-gray-800/50' : 'text-gray-400 hover:text-gray-300 shadow-[4px_4px_8px_#1a1a1a,-4px_-4px_8px_#3a3a3a]'}`}>
+                <button
+                  key={role.name}
+                  onClick={() => setOpenIndex(idx)}
+                  className={`text-xs sm:text-sm lg:text-base font-semibold transition-all duration-300 pb-2 relative text-center px-3.5 py-2 lg:px-5 lg:py-3 rounded-xl lg:rounded-2xl ${
+                    openIndex === idx
+                      ? 'text-white shadow-[inset_4px_4px_8px_#1a1a1a,inset_-4px_-4px_8px_#3a3a3a] bg-gray-800/70'
+                      : 'text-gray-300 hover:text-white shadow-[4px_4px_8px_#1a1a1a,-4px_-4px_8px_#3a3a3a]'
+                  }`}
+                >
                   {role.name}
                   {openIndex === idx && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#ffcf3e]/70 to-[#ffcf3e]/80 rounded-full"></div>
+                    <div className="absolute bottom-0 left-3 right-3 h-1 bg-gradient-to-r from-[#ffcf3e]/70 to-[#ffcf3e] rounded-full"></div>
                   )}
                 </button>
               ))}
             </div>
           </div>
-          <div className="bg-gray-900 rounded-2xl p-6 lg:p-12 max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div className="overflow-hidden shadow-2xl">
-                <img src={roles[openIndex || 0].image} alt={roles[openIndex || 0].name} className="w-full h-64 lg:h-96 object-contain rounded-3xl" />
+
+          <div className="bg-gray-900/95 backdrop-blur-md border border-white/10 rounded-3xl p-6 lg:p-10 shadow-2xl">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-5 overflow-hidden">
+                <img
+                  src={roles[openIndex || 0].image}
+                  alt={roles[openIndex || 0].name}
+                  className="w-full h-64 lg:h-80 object-contain rounded-3xl"
+                />
               </div>
-              <div>
-                <p className="text-xl lg:text-3xl font-bold text-white mb-4 lg:mb-8">{roles[openIndex || 0].name}</p>
-                <ul className="space-y-3 lg:space-y-4">
+              <div className="lg:col-span-7">
+                <div className="flex items-center gap-3 mb-5 lg:mb-6">
+                  <p className="text-2xl lg:text-3xl font-bold text-white">
+                    {roles[openIndex || 0].name}
+                  </p>
+                </div>
+                <ul
+                  className={`grid gap-3 ${
+                    roles[openIndex || 0].capabilities.length > 6
+                      ? 'sm:grid-cols-2'
+                      : 'grid-cols-1'
+                  }`}
+                >
                   {roles[openIndex || 0].capabilities.map((cap, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <svg className="w-5 h-5 lg:w-6 lg:h-6 text-[#ffcf3e] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <svg
+                        className="w-5 h-5 text-[#ffcf3e] flex-shrink-0 mt-0.5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
                       </svg>
-                      <span className="text-gray-300 text-sm lg:text-lg">{cap}</span>
+                      <span className="text-gray-200 text-sm lg:text-[15px]">{cap}</span>
                     </li>
                   ))}
                 </ul>
-                <Link href="/contact" className="mt-8 text-[#ffcf3e] font-semibold text-lg hover:text-[#ffcf3e]/60 transition-colors flex items-center gap-2">
+                <Link
+                  href="/contact"
+                  className="mt-8 text-[#ffcf3e] font-semibold text-base lg:text-lg hover:text-[#ffcf3e]/75 transition-colors inline-flex items-center gap-2"
+                >
                   Connect With Us <ArrowRight className="w-5 h-5" />
                 </Link>
               </div>
@@ -984,9 +1091,24 @@ export default function HRMSPage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-7xl mx-auto bg-white/10 backdrop-blur-lg rounded-3xl p-6 sm:p-8 lg:p-12 shadow-[8px_8px_16px_#6b0a1c,-8px_-8px_16px_#a91129] bg-gradient-to-br from-[#870d23] to-[#a01129]">
             <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
-              <div className="block">
-                <div className="relative h-[220px] sm:h-[300px] lg:h-[400px] rounded-3xl overflow-hidden shadow-xl transform hover:scale-105 transition-transform duration-500">
-                  <img src="/assets/hrms-playstore.webp" alt="Mobile App" className="w-full h-full object-cover" />
+              <div className="block pb-10 pr-16 sm:pb-12 sm:pr-[88px] lg:pb-14 lg:pr-24">
+                <div className="relative max-w-[460px] mx-auto w-full">
+                  {/* Main box filled completely by the image */}
+                  <div className="relative z-10 w-full aspect-square rounded-3xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+                    <img
+                      src="/assets/hrms-payroll-software-in-chennai.webp"
+                      alt="Fueldigi HRMS Mobile App"
+                      className="w-full h-full object-cover block"
+                    />
+                  </div>
+                  {/* Bottom-right overlay image: 50% inside, 50% outside */}
+                  <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 z-20 w-32 sm:w-44 lg:w-48 rounded-2xl overflow-hidden border-2 border-white/80 shadow-[0_14px_35px_rgba(0,0,0,0.35)] bg-[#5e0817] transform hover:scale-105 transition-transform duration-300">
+                    <img
+                      src="/assets/hr-software-in-chennai.webp"
+                      alt="Fueldigi HRMS & Payroll"
+                      className="w-full h-auto block object-cover"
+                    />
+                  </div>
                 </div>
               </div>
               <div className="text-white">
@@ -1111,18 +1233,18 @@ export default function HRMSPage() {
               </button>
               <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="bg-transparent border-2 border-white hover:bg-white hover:text-[#870d23] text-white font-bold py-5 px-10 rounded-2xl transition-all duration-300 transform hover:scale-105 text-lg">Book Demo</button>
             </div>
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-              <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">24h</p>
-                <p className="text-white/80">Quick Setup</p>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-10 max-w-lg mx-auto">
+              <div className="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20 flex flex-col items-center hover:bg-white/20 hover:scale-110 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 cursor-default">
+                <Rocket className="w-6 h-6 text-white mb-1.5 animate-bounce" style={{ animationDuration: '2s' }} />
+                <p className="text-white/80 text-sm">Quick Setup</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">100%</p>
-                <p className="text-white/80">Secure Platform</p>
+              <div className="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20 flex flex-col items-center hover:bg-white/20 hover:scale-110 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 cursor-default">
+                <Shield className="w-6 h-6 text-white mb-1.5 animate-pulse" style={{ animationDuration: '2s' }} />
+                <p className="text-white/80 text-sm">Secure Platform</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
-                <p className="text-3xl font-bold text-white mb-2">24/7</p>
-                <p className="text-white/80">Support Available</p>
+              <div className="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20 flex flex-col items-center hover:bg-white/20 hover:scale-110 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 cursor-default">
+                <Phone className="w-6 h-6 text-white mb-1.5 animate-bounce" style={{ animationDuration: '2.5s' }} />
+                <p className="text-white/80 text-sm">24/7 Support</p>
               </div>
             </div>
              <div className="mt-8 flex items-center justify-center gap-4 text-white/80 text-sm">
@@ -1136,8 +1258,7 @@ export default function HRMSPage() {
           <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#870d23" />
         </svg>
       </section>
-
-      
+     
     </div>
   )
 }

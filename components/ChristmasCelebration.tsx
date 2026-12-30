@@ -8,26 +8,16 @@ import {
 } from '@/components/ChristmasTreeButton'
 
 const CELEBRATION_DURATION_MS = 10_000
+const YEAR_BURST_DELAY_MS = 1_150
 const NEW_YEAR_LABEL = '2027'
+const GREETING_WORDS = ['Happy', 'New', 'Year']
 
 interface TrailPoint {
   x: number
   y: number
 }
 
-interface Rocket {
-  x: number
-  y: number
-  vx: number
-  vy: number
-  targetY: number
-  color: string
-  secondaryColor: string
-  style: 'chrysanthemum' | 'willow' | 'ring' | 'glitter'
-  trail: TrailPoint[]
-}
-
-interface Particle {
+interface GoldenCrackerSpark {
   x: number
   y: number
   vx: number
@@ -42,27 +32,33 @@ interface Particle {
   trail: TrailPoint[]
 }
 
-const FIREWORK_PALETTES: Array<{ primary: string; secondary: string }> = [
-  { primary: '#fde047', secondary: '#ffffff' },
-  { primary: '#fb7185', secondary: '#fde047' },
-  { primary: '#38bdf8', secondary: '#e0f2fe' },
-  { primary: '#f59e0b', secondary: '#fef08a' },
-  { primary: '#c084fc', secondary: '#f9a8d4' },
-  { primary: '#34d399', secondary: '#fde047' },
-  { primary: '#ef4444', secondary: '#facc15' },
+interface GoldDust {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  size: number
+  alpha: number
+  phase: number
+  speed: number
+  color: string
+}
+
+const GOLD_PALETTE = [
+  '#ffd700', // classic gold
+  '#fde047', // bright gold
+  '#fef08a', // champagne gold
+  '#f59e0b', // warm amber gold
+  '#d4af37', // metallic gold
+  '#fffbeb', // warm ivory spark
 ]
 
 const SPARKLE_STARS = [
-  { top: '10%', left: '8%', size: 18, delay: '0s', color: '#fde047' },
-  { top: '16%', left: '24%', size: 12, delay: '0.6s', color: '#ffffff' },
-  { top: '12%', left: '76%', size: 20, delay: '0.3s', color: '#fde047' },
-  { top: '20%', left: '90%', size: 14, delay: '1.1s', color: '#fb7185' },
-  { top: '38%', left: '5%', size: 15, delay: '1.4s', color: '#38bdf8' },
-  { top: '44%', left: '93%', size: 16, delay: '0.5s', color: '#fde047' },
-  { top: '66%', left: '9%', size: 12, delay: '0.9s', color: '#fef08a' },
-  { top: '62%', left: '87%', size: 15, delay: '1.2s', color: '#ffffff' },
-  { top: '80%', left: '18%', size: 16, delay: '0.2s', color: '#fde047' },
-  { top: '78%', left: '81%', size: 13, delay: '1.0s', color: '#c084fc' },
+  { top: '16%', left: '12%', size: 15, delay: '0s', color: '#fde047' },
+  { top: '18%', left: '84%', size: 16, delay: '0.5s', color: '#ffd700' },
+  { top: '48%', left: '8%', size: 12, delay: '1.0s', color: '#fef08a' },
+  { top: '52%', left: '91%', size: 13, delay: '0.4s', color: '#fde047' },
+  { top: '76%', left: '80%', size: 12, delay: '0.9s', color: '#f59e0b' },
 ]
 
 export default function ChristmasCelebration() {
@@ -99,7 +95,6 @@ export default function ChristmasCelebration() {
   }, [broadcastState])
 
   const startCelebration = useCallback(() => {
-    // Prevent duplicate layers, timers, or restarting while already active
     if (isActiveRef.current) return
 
     isActiveRef.current = true
@@ -107,12 +102,12 @@ export default function ChristmasCelebration() {
     setRunId((prev) => prev + 1)
     broadcastState(true)
 
+    // Auto-stop and clean up cleanly after exactly 10 seconds
     stopTimeoutRef.current = window.setTimeout(() => {
       stopCelebration()
     }, CELEBRATION_DURATION_MS)
   }, [broadcastState, stopCelebration])
 
-  // Respect prefers-reduced-motion accessibility preference
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -127,7 +122,6 @@ export default function ChristmasCelebration() {
     return () => mediaQuery.removeListener(handleChange)
   }, [])
 
-  // Listen for trigger events from the Navbar / HeroSlider gift box button or logo
   useEffect(() => {
     if (typeof window === 'undefined') return
     const handleTrigger = () => startCelebration()
@@ -139,7 +133,7 @@ export default function ChristmasCelebration() {
     }
   }, [startCelebration, stopCelebration])
 
-  // Full-viewport transparent HTML5 Canvas New Year crackers & fireworks engine
+  // Background Golden Crackers & Shimmering Gold Dust Canvas Engine (10s)
   useEffect(() => {
     if (!isActive || reducedMotion) return
     const canvas = canvasRef.current
@@ -164,215 +158,202 @@ export default function ChristmasCelebration() {
     resizeCanvas()
     window.addEventListener('resize', resizeCanvas, { passive: true })
 
-    const rockets: Rocket[] = []
-    const particles: Particle[] = []
-    const styles: Rocket['style'][] = ['chrysanthemum', 'willow', 'ring', 'glitter']
-    const startTime = performance.now()
-    let lastLaunchTime = startTime - 500
     const isMobile = width < 640
+    const sparks: GoldenCrackerSpark[] = []
+    const dust: GoldDust[] = []
 
-    const explode = (
-      x: number,
-      y: number,
-      color: string,
-      secondaryColor: string,
-      style: Rocket['style']
-    ) => {
-      const baseCount = isMobile ? 38 : 68
+    const pickGold = () =>
+      GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)]
 
-      if (style === 'ring') {
-        const ringCount = isMobile ? 28 : 44
-        for (let i = 0; i < ringCount; i++) {
-          const angle = (Math.PI * 2 * i) / ringCount
-          const speed = (isMobile ? 2.8 : 4.2) + Math.random() * 0.45
-          particles.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: 0.012 + Math.random() * 0.006,
-            size: 2.6 + Math.random() * 1.2,
-            gravity: 0.032,
-            friction: 0.975,
-            color,
-            twinkle: false,
-            trail: [],
-          })
-        }
-        // Bright inner starburst core
-        for (let i = 0; i < Math.floor(ringCount * 0.45); i++) {
-          const angle = Math.random() * Math.PI * 2
-          const speed = 1 + Math.random() * 2.1
-          particles.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: 0.016 + Math.random() * 0.008,
-            size: 2.1 + Math.random() * 1,
-            gravity: 0.025,
-            friction: 0.96,
-            color: secondaryColor,
-            twinkle: true,
-            trail: [],
-          })
-        }
-        return
-      }
+    // Seed floating golden sparkle dust across the viewport
+    const dustCount = isMobile ? 28 : 48
+    for (let i = 0; i < dustCount; i++) {
+      dust.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: 0.3 + Math.random() * 0.65,
+        size: 1.2 + Math.random() * 1.9,
+        alpha: 0.3 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.035 + Math.random() * 0.05,
+        color: pickGold(),
+      })
+    }
 
-      const count = style === 'willow' ? Math.floor(baseCount * 0.85) : baseCount
+    const spawnGoldenCracker = (cx: number, cy: number, scale = 1) => {
+      const count = Math.floor((isMobile ? 28 : 46) * scale)
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14
-        const maxSpeed =
-          style === 'willow'
-            ? (isMobile ? 2.8 : 4.1)
-            : (isMobile ? 3.5 : 5.4)
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16
+        const maxSpeed = (isMobile ? 3.1 : 4.8) * scale
         const speed = (0.28 + Math.random() * 0.72) * maxSpeed
-        particles.push({
-          x,
-          y,
+        sparks.push({
+          x: cx,
+          y: cy,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay:
-            style === 'willow'
-              ? 0.0085 + Math.random() * 0.004
-              : 0.012 + Math.random() * 0.008,
-          size: style === 'willow' ? 2.2 : 2.3 + Math.random() * 1.4,
-          gravity: style === 'willow' ? 0.068 : 0.045,
-          friction: style === 'willow' ? 0.962 : 0.968,
-          color: i % 3 === 0 ? secondaryColor : color,
-          twinkle: style === 'glitter' || Math.random() < 0.25,
+          alpha: 0.88,
+          decay: 0.011 + Math.random() * 0.007,
+          size: 1.6 + Math.random() * 1.8,
+          gravity: 0.044 + Math.random() * 0.016,
+          friction: 0.964,
+          color: i % 4 === 0 ? '#fffbeb' : pickGold(),
+          twinkle: Math.random() < 0.6,
+          trail: [],
+        })
+      }
+
+      // Warm inner core sparks
+      const coreCount = isMobile ? 8 : 14
+      for (let i = 0; i < coreCount; i++) {
+        const angle = Math.random() * Math.PI * 2
+        const speed = (0.45 + Math.random() * 1.6) * scale
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 0.82,
+          decay: 0.018 + Math.random() * 0.01,
+          size: 1.9 + Math.random() * 1.1,
+          gravity: 0.02,
+          friction: 0.95,
+          color: '#fef08a',
+          twinkle: true,
           trail: [],
         })
       }
     }
 
-    const launchRocket = (presetXRatio?: number) => {
-      const palette =
-        FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)]
-      const style = styles[Math.floor(Math.random() * styles.length)]
-      const xRatio = presetXRatio ?? 0.12 + Math.random() * 0.76
-      const x = width * xRatio
-      const targetY = height * (0.14 + Math.random() * 0.34)
-      const vy = -(7.6 + Math.random() * 2.8) * (height < 640 ? 0.86 : 1)
-      rockets.push({
-        x,
-        y: height + 10,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy,
-        targetY,
-        color: palette.primary,
-        secondaryColor: palette.secondary,
-        style,
-        trail: [],
-      })
-    }
+    // Opening trio of golden bursts
+    spawnGoldenCracker(width * 0.18, height * 0.28, 1.05)
+    spawnGoldenCracker(width * 0.82, height * 0.26, 1.05)
+    spawnGoldenCracker(width * 0.5, height * 0.2, 0.85)
 
-    // Immediate opening trio of bursts for instant delight on click
-    explode(width * 0.22, height * 0.3, '#fde047', '#ffffff', 'chrysanthemum')
-    explode(width * 0.78, height * 0.26, '#fb7185', '#fde047', 'ring')
-    launchRocket(0.5)
+    const startTime = performance.now()
+    let lastBurstTime = startTime
+    let yearSalvoFired = false
+
+    const drawFourPointStar = (
+      x: number,
+      y: number,
+      radius: number,
+      color: string,
+      alpha: number
+    ) => {
+      ctx.save()
+      ctx.globalAlpha = alpha
+      ctx.fillStyle = color
+      ctx.shadowBlur = 9
+      ctx.shadowColor = '#ffd700'
+      ctx.beginPath()
+      ctx.moveTo(x, y - radius)
+      ctx.quadraticCurveTo(x, y, x + radius, y)
+      ctx.quadraticCurveTo(x, y, x, y + radius)
+      ctx.quadraticCurveTo(x, y, x - radius, y)
+      ctx.quadraticCurveTo(x, y, x, y - radius)
+      ctx.fill()
+      ctx.restore()
+    }
 
     const renderFrame = (now: number) => {
       const elapsed = now - startTime
       ctx.clearRect(0, 0, width, height)
 
-      // Launch fresh rockets through the first 8.2s so final bursts fade gracefully by 10s
-      if (elapsed < 8200 && now - lastLaunchTime > (isMobile ? 680 : 480)) {
-        launchRocket()
-        if (!isMobile && Math.random() < 0.42) {
-          launchRocket()
-        }
-        lastLaunchTime = now
+      // Celebratory trio burst right as "2027" animates in
+      if (!yearSalvoFired && elapsed >= YEAR_BURST_DELAY_MS) {
+        yearSalvoFired = true
+        spawnGoldenCracker(width * 0.5, height * 0.52, 1.15)
+        spawnGoldenCracker(width * 0.2, height * 0.4, 0.95)
+        spawnGoldenCracker(width * 0.8, height * 0.4, 0.95)
       }
 
-      // Update & draw rising rockets
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i]
-        r.trail.push({ x: r.x, y: r.y })
-        if (r.trail.length > 9) r.trail.shift()
+      // Lively golden cracker bursts up to 8.4s so sparks fade cleanly by 10s
+      if (elapsed < 8400 && now - lastBurstTime > (isMobile ? 1150 : 820)) {
+        const isLeft = Math.random() < 0.5
+        const cx = isLeft
+          ? width * (0.1 + Math.random() * 0.25)
+          : width * (0.65 + Math.random() * 0.25)
+        const cy = height * (0.16 + Math.random() * 0.46)
+        spawnGoldenCracker(cx, cy, 0.8 + Math.random() * 0.3)
 
-        r.x += r.vx
-        r.y += r.vy
-        r.vy += 0.095
-
-        // Glowing tail
-        for (let t = 0; t < r.trail.length; t++) {
-          const p = r.trail[t]
-          const ratio = (t + 1) / r.trail.length
-          ctx.save()
-          ctx.globalAlpha = ratio * 0.7
-          ctx.fillStyle = '#fde047'
-          ctx.beginPath()
-          ctx.arc(p.x, p.y, 1.4 + ratio * 1.3, 0, Math.PI * 2)
-          ctx.fill()
-          ctx.restore()
+        if (!isMobile && Math.random() < 0.35) {
+          spawnGoldenCracker(
+            width * (0.28 + Math.random() * 0.44),
+            height * (0.16 + Math.random() * 0.5),
+            0.78
+          )
         }
-
-        // Rocket head spark
-        ctx.save()
-        ctx.fillStyle = '#ffffff'
-        ctx.shadowBlur = 14
-        ctx.shadowColor = r.color
-        ctx.beginPath()
-        ctx.arc(r.x, r.y, 3, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.restore()
-
-        if (r.y <= r.targetY || r.vy >= -0.8) {
-          explode(r.x, r.y, r.color, r.secondaryColor, r.style)
-          rockets.splice(i, 1)
-        }
+        lastBurstTime = now
       }
 
-      // Update & draw firework burst particles with crisp glowing trails
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i]
-        p.trail.push({ x: p.x, y: p.y })
-        if (p.trail.length > 6) p.trail.shift()
+      // Floating golden sparkle dust
+      const fadeOutFactor = elapsed > 8600 ? Math.max(0, 1 - (elapsed - 8600) / 1400) : 1
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i]
+        d.phase += d.speed
+        d.x += d.vx + Math.sin(d.phase) * 0.22
+        d.y += d.vy
+        if (d.y > height + 10) {
+          d.y = -10
+          d.x = Math.random() * width
+        }
+        if (d.x < -10) d.x = width + 10
+        if (d.x > width + 10) d.x = -10
 
-        p.vx *= p.friction
-        p.vy *= p.friction
-        p.vy += p.gravity
-        p.x += p.vx
-        p.y += p.vy
-        p.alpha -= p.decay
+        const twinkle = 0.45 + Math.abs(Math.sin(d.phase)) * 0.55
+        drawFourPointStar(
+          d.x,
+          d.y,
+          d.size * 1.8,
+          d.color,
+          d.alpha * twinkle * fadeOutFactor
+        )
+      }
 
-        if (p.alpha <= 0.02 || p.y > height + 24) {
-          particles.splice(i, 1)
+      // Golden cracker sparks with glowing trails
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]
+        s.trail.push({ x: s.x, y: s.y })
+        if (s.trail.length > 6) s.trail.shift()
+
+        s.vx *= s.friction
+        s.vy *= s.friction
+        s.vy += s.gravity
+        s.x += s.vx
+        s.y += s.vy
+        s.alpha -= s.decay
+
+        if (s.alpha <= 0.02 || s.y > height + 24) {
+          sparks.splice(i, 1)
           continue
         }
 
-        const flicker = p.twinkle ? 0.5 + Math.random() * 0.5 : 1
-        const drawAlpha = p.alpha * flicker
+        const flicker = s.twinkle ? 0.55 + Math.random() * 0.45 : 1
+        const drawAlpha = s.alpha * flicker
 
-        // Draw streak trail
-        if (p.trail.length > 1) {
+        if (s.trail.length > 1) {
           ctx.save()
-          ctx.strokeStyle = p.color
-          ctx.lineWidth = p.size * 0.85
+          ctx.strokeStyle = s.color
+          ctx.lineWidth = s.size * 0.78
           ctx.lineCap = 'round'
-          ctx.globalAlpha = drawAlpha * 0.55
+          ctx.globalAlpha = drawAlpha * 0.52
           ctx.beginPath()
-          ctx.moveTo(p.trail[0].x, p.trail[0].y)
-          for (let t = 1; t < p.trail.length; t++) {
-            ctx.lineTo(p.trail[t].x, p.trail[t].y)
+          ctx.moveTo(s.trail[0].x, s.trail[0].y)
+          for (let t = 1; t < s.trail.length; t++) {
+            ctx.lineTo(s.trail[t].x, s.trail[t].y)
           }
           ctx.stroke()
           ctx.restore()
         }
 
-        // Draw glowing head
         ctx.save()
         ctx.globalAlpha = drawAlpha
-        ctx.fillStyle = p.color
-        ctx.shadowBlur = 12
-        ctx.shadowColor = p.color
+        ctx.fillStyle = s.color
+        ctx.shadowBlur = 11
+        ctx.shadowColor = '#ffd700'
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2)
         ctx.fill()
         ctx.restore()
       }
@@ -394,23 +375,25 @@ export default function ChristmasCelebration() {
 
   if (!isActive) return null
 
+  let globalCharIndex = 0
+
   return (
     <div
       key={runId}
       className="fixed inset-0 z-[70] pointer-events-none overflow-hidden select-none"
       aria-live="polite"
-      aria-label={`Happy New Year ${NEW_YEAR_LABEL} fireworks celebration`}
+      aria-label={`Happy New Year ${NEW_YEAR_LABEL} golden celebration`}
     >
-      {/* Subtle Golden & Rose Festive Edge Glow */}
+      {/* Subtle Golden Ambient Glow around Viewport Edges */}
       <div
         className="absolute inset-0 xmas-edge-glow"
         style={{
           background:
-            'radial-gradient(ellipse at top, rgba(250,204,21,0.14) 0%, transparent 48%), radial-gradient(ellipse at bottom, rgba(135,13,35,0.12) 0%, transparent 45%)',
+            'radial-gradient(ellipse at top, rgba(255,215,0,0.07) 0%, transparent 48%), radial-gradient(ellipse at bottom, rgba(212,175,55,0.04) 0%, transparent 45%)',
         }}
       />
 
-      {/* Full-Viewport New Year Crackers & Fireworks Canvas */}
+      {/* Full-Viewport Background Golden Crackers Canvas */}
       {!reducedMotion && (
         <canvas
           ref={canvasRef}
@@ -418,12 +401,12 @@ export default function ChristmasCelebration() {
         />
       )}
 
-      {/* Elegant Twinkling Gold & Silver Stars */}
+      {/* Subtle Twinkling Golden Stars */}
       {SPARKLE_STARS.map((star, idx) => (
         <svg
-          key={`ny-star-${idx}`}
+          key={`ny-gold-star-${idx}`}
           viewBox="0 0 24 24"
-          className={`absolute ${reducedMotion ? 'opacity-70' : 'xmas-sparkle-twinkle'}`}
+          className={`absolute ${reducedMotion ? 'opacity-45' : 'xmas-sparkle-twinkle opacity-60'}`}
           style={{
             top: star.top,
             left: star.left,
@@ -438,25 +421,104 @@ export default function ChristmasCelebration() {
         </svg>
       ))}
 
-      {/* Subtle Floating New Year Greeting Ribbon (Non-blocking, Below Fixed Navbar) */}
-      <div className="absolute top-[152px] md:top-[132px] left-1/2 -translate-x-1/2 z-[72] px-4">
+      {/* Centered Two-Line Animated Typography Showcase (no dark shadow) */}
+      <div className="fixed inset-0 z-[72] flex items-center justify-center px-3 sm:px-6 pt-12 md:pt-8 pointer-events-none">
         <div
-          className={`px-5 sm:px-7 py-2 rounded-full bg-gradient-to-r from-[#5a0716]/90 via-[#870d23]/90 to-[#5a0716]/90 backdrop-blur-md border border-[#fde047]/65 shadow-[0_12px_36px_rgba(0,0,0,0.35),0_0_24px_rgba(250,204,21,0.3)] flex items-center gap-2 whitespace-nowrap ${
-            reducedMotion ? '' : 'ny-banner-pop'
+          className={`relative flex flex-col items-center justify-center text-center ${
+            reducedMotion ? '' : 'ny-combined-stage'
           }`}
         >
-          <span className="text-base sm:text-lg" aria-hidden="true">🎆</span>
-          <span className="text-sm sm:text-base md:text-lg font-extrabold tracking-wide bg-gradient-to-r from-[#fef08a] via-white to-[#fde047] bg-clip-text text-transparent">
-            Happy New Year {NEW_YEAR_LABEL}
-          </span>
-          <span className="text-base sm:text-lg" aria-hidden="true">✨</span>
+          {/* Subtle golden ring flare as 2027 enters */}
+          {!reducedMotion && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 sm:w-80 sm:h-80 rounded-full border-2 border-[#ffd700]/45 ny-ring-expand opacity-0"
+              style={{ animationDelay: `${YEAR_BURST_DELAY_MS}ms` }}
+            />
+          )}
+
+          {/* Line 1: "Happy New Year" on ONE single line, slightly lighter bold weight */}
+          <div
+            className="whitespace-nowrap text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight flex items-center justify-center gap-x-2 sm:gap-x-4 md:gap-x-5"
+            style={{
+              filter: 'drop-shadow(0 0 18px rgba(255,215,0,0.45))',
+            }}
+            aria-hidden="true"
+          >
+            {GREETING_WORDS.map((word) => (
+              <span key={word} className="inline-flex">
+                {word.split('').map((char, idx) => {
+                  const delayMs = globalCharIndex * 70
+                  globalCharIndex += 1
+                  return (
+                    <span
+                      key={`${word}-${idx}`}
+                      className={
+                        reducedMotion
+                          ? 'text-[#ffd700]'
+                          : 'ny-gold-shimmer-text ny-letter-reveal'
+                      }
+                      style={
+                        reducedMotion
+                          ? undefined
+                          : { animationDelay: `${delayMs}ms, 0ms` }
+                      }
+                    >
+                      {char}
+                    </span>
+                  )
+                })}
+              </span>
+            ))}
+          </div>
+
+          {/* Line 2: "2027" on the next line, animated digit by digit right after */}
+          <div className="mt-2 sm:mt-3 flex items-center justify-center gap-3 sm:gap-5">
+            <span
+              className={`h-[2px] w-10 sm:w-16 rounded-full bg-gradient-to-r from-transparent to-[#ffd700] ${
+                reducedMotion ? '' : 'ny-sub-fade'
+              }`}
+              style={reducedMotion ? undefined : { animationDelay: `${YEAR_BURST_DELAY_MS - 100}ms` }}
+            />
+            <div
+              className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-none tracking-[0.14em] flex items-center justify-center"
+              style={{
+                filter: 'drop-shadow(0 0 22px rgba(255,215,0,0.5))',
+              }}
+              aria-hidden="true"
+            >
+              {NEW_YEAR_LABEL.split('').map((digit, idx) => (
+                <span
+                  key={`digit-${idx}`}
+                  className={
+                    reducedMotion
+                      ? 'text-[#ffd700]'
+                      : 'ny-gold-shimmer-text ny-digit-reveal'
+                  }
+                  style={
+                    reducedMotion
+                      ? undefined
+                      : { animationDelay: `${YEAR_BURST_DELAY_MS + idx * 140}ms, 0ms` }
+                  }
+                >
+                  {digit}
+                </span>
+              ))}
+            </div>
+            <span
+              className={`h-[2px] w-10 sm:w-16 rounded-full bg-gradient-to-l from-transparent to-[#ffd700] ${
+                reducedMotion ? '' : 'ny-sub-fade'
+              }`}
+              style={reducedMotion ? undefined : { animationDelay: `${YEAR_BURST_DELAY_MS - 100}ms` }}
+            />
+          </div>
         </div>
       </div>
 
       {/* Compact Control Pill (Bottom-Left to avoid Tawk.to widget on Bottom-Right) */}
       <div className="pointer-events-auto fixed bottom-4 left-4 z-[75] flex items-center gap-2 rounded-full bg-[#3b0610]/90 backdrop-blur-md text-white px-3.5 py-2 shadow-[0_10px_28px_rgba(0,0,0,0.35)] border border-[#d4af37]/60 text-xs font-semibold">
         <span className="text-sm leading-none" aria-hidden="true">
-          🎉
+          ✨
         </span>
         <span className="text-[#fef08a] font-bold tracking-wide hidden sm:inline">
           New Year {NEW_YEAR_LABEL}
